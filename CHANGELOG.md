@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 3.4.1 — 2027-01-01
+
 ### Fixed
 
 - Report built-in and custom class instances created with `new` in `jsx-no-new-object-as-prop` (#78). Array and Function constructors remain covered by their own rules.
