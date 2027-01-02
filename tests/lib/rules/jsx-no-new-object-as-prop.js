@@ -17,7 +17,19 @@ var invalidObjectExpressions = [
 
 var invalidNewExpressions = [
   { code: "<Item prop={new Object} />", line: 1, column: 13 },
-  { code: "<Item prop={new Object()} />", line: 1, column: 13 }
+  { code: "<Item prop={new Object()} />", line: 1, column: 13 },
+  { code: "<Item prop={new Date()} />", line: 1, column: 13 },
+  { code: "<Item prop={new Promise(resolve => resolve())} />", line: 1, column: 13 },
+  { code: "<Item prop={new models.Config()} />", line: 1, column: 13 },
+  {
+    code: `class Config {}
+function Component() {
+  const config = new Config();
+  return <Item config={config} />;
+}`,
+    line: 3,
+    column: 18,
+  }
 ].map(function({ code, line, column }) {
   return {
     code,
@@ -53,5 +65,22 @@ module.exports = testRule(
     invalidObjectExpressions,
     invalidNewExpressions,
     invalidCallExpressions
-  )
+  ),
+  [
+    { code: "<Item prop={new Array()} />" },
+    { code: "<Item prop={new Function()} />" },
+    { code: "<Item prop={Date()} />" },
+    {
+      code: `function Component() {
+  const config = useMemo(() => new Config(), []);
+  return <Item config={config} />;
+}`,
+    },
+    {
+      code: `const config = new Config();
+function Component() {
+  return <Item config={config} />;
+}`,
+    },
+  ]
 );
