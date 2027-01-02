@@ -49,6 +49,11 @@ function testRule(
       column: 19,
     },
     {
+      code: `for (var a of b) a = ${ruleCode};<Item prop={a} />`,
+      line: 1,
+      column: 22,
+    },
+    {
       code: `function foo ({prop = ${ruleCode}}) {
       return <Comp prop={prop} />
     }
@@ -97,6 +102,9 @@ function testRule(
     { code: "var a;a = 1;<Item prop={a} />" },
     { code: "var a;a = a;<Item prop={a} />" },
     { code: "var a;a = b;<Item prop={a} />" },
+    { code: "for (const a of b) c.push(<Item prop={a} />);" },
+    { code: "for (const a in b) c.push(<Item prop={a} />);" },
+    { code: "for (var a of b) {}<Item prop={a} />" },
     {
       code: `function foo ({prop1, prop2 = ${ruleCode}}) {
       return <Comp prop={prop1} />

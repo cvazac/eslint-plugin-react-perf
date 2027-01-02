@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Fix a crash in all rules when a `for...of` or `for...in` loop variable is passed as a JSX prop in the scope that declares it, as in `for (const item of items) rows.push(<Row item={item} />)`.
+
 ## 3.4.1 — 2027-01-01
 
 ### Fixed
